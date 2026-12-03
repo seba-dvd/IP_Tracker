@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { classifyQuery, cleanQuery } from '../../shared/api';
 
+// M v2.1.0: curatarea textului: protocolul, portul, calea si parantezele unui IPv6
 describe('cleanQuery', () => {
   it('scoate protocolul, portul si calea', () => {
     expect(cleanQuery(' https://github.com:443/user?tab=1 ')).toBe('github.com');
@@ -12,6 +13,7 @@ describe('cleanQuery', () => {
   });
 });
 
+// M v2.1.0: tipul cautarii: IP, domeniu, IP-ul propriu sau format invalid
 describe('classifyQuery', () => {
   it('recunoaste IP-uri, domenii si IP-ul propriu', () => {
     expect(classifyQuery('8.8.8.8')).toEqual({ type: 'ip', value: '8.8.8.8' });

@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { addQuery, parseHistory } from '../../shared/history';
 
+// D v2.3.0: adaugarea in istoric: prima pozitie, fara dubluri, cel mult 5
 describe('addQuery', () => {
   it('pune cautarea noua prima', () => {
     expect(addQuery(['1.1.1.1'], '8.8.8.8')).toEqual(['8.8.8.8', '1.1.1.1']);
@@ -16,6 +17,7 @@ describe('addQuery', () => {
   });
 });
 
+// D v2.3.0: citirea listei salvate, inclusiv cand datele lipsesc sau sunt stricate
 describe('parseHistory', () => {
   it('citeste o lista salvata corect', () => {
     expect(parseHistory('["github.com","8.8.8.8"]')).toEqual(['github.com', '8.8.8.8']);

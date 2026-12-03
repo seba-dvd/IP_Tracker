@@ -1,5 +1,6 @@
 /* DetailsPanel.css - fiecare camp: iconita colorata in stanga, eticheta 12px si valoarea 15px in dreapta,
    4px intre eticheta si valoare, 16px intre campuri (R v2.2.0) */
+/* R v2.2.0: lista de campuri si iconita colorata a fiecaruia */
 .fields { display: grid; gap: 16px; margin-top: 16px; }
 .field { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .field > div { min-width: 0; } /* textele lungi se rup pe randul urmator, nu ies din card */

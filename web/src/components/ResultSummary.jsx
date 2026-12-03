@@ -9,6 +9,7 @@ export default function ResultSummary({ result, loading }) {
   return (
     <div className="summary-card">
       <div>
+        {/* R v2.2.0: eticheta, adresa IP si locatia; blocuri de incarcare cat timp nu sunt date */}
         <h2 className="summary-label">Rezultat</h2>
         <p className={empty ? 'summary-ip skeleton' : 'summary-ip numeric'}>
           {empty ? '\u00a0' : result.ip}
@@ -17,6 +18,7 @@ export default function ResultSummary({ result, loading }) {
           {empty ? '\u00a0' : formatLocation(result)}
         </p>
       </div>
+      {/* R v2.2.0: iconita cu globul, in dreapta sus */}
       <span className="summary-icon" aria-hidden="true">
         <IoGlobeOutline />
       </span>

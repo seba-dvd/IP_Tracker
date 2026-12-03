@@ -1,18 +1,19 @@
 /* api.js - validarea cautarii si cererea catre ip-api.com, folosite de web si de mobil
    M v2.1.0 (portat din vanilla/api.js, M v1.2.0) */
 
-// Curata textul introdus: scoate protocolul, calea si portul (https://github.com/x -> github.com)
+// M v2.1.0: Curata textul introdus: scoate protocolul, calea si portul (https://github.com/x -> github.com)
 export function cleanQuery(input) {
   let query = input.trim().replace(/^[a-z]+:\/\//i, '').split(/[/?#]/)[0];
   if ((query.match(/:/g) || []).length === 1) query = query.split(':')[0]; // host:port, nu IPv6
   return query.replace(/^\[|\]$/g, ''); // [::1] -> ::1
 }
 
+// M v2.1.0: formatele acceptate (IPv4, IPv6 si domeniu), create o singura data, la incarcarea fisierului
 const IPV4 = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/;
 const IPV6 = /^(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}$/i;
 const DOMAIN = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 
-// Tipul cautarii: 'current' (IP-ul propriu), 'ip' sau 'domain'; null daca formatul este invalid
+// M v2.1.0: Tipul cautarii: 'current' (IP-ul propriu), 'ip' sau 'domain'; null daca formatul este invalid
 export function classifyQuery(input) {
   const value = cleanQuery(input);
   // textul gol si adresele locale se verifica primele, altfel 127.0.0.1 ar fi un IPv4 obisnuit
@@ -22,10 +23,11 @@ export function classifyQuery(input) {
   return null;
 }
 
+// M v2.1.0: campurile cerute de la ip-api.com si cache-ul (un Map, pentru ca sessionStorage nu exista pe telefon)
 const FIELDS = 'status,query,country,regionName,city,lat,lon,timezone,isp,reverse';
 const cache = new Map(); // rezultatele deja primite in sesiunea curenta
 
-// Aduce datele pentru un IP sau un domeniu. La orice problema arunca o eroare cu mesaj in romana.
+// M v2.1.0: Aduce datele pentru un IP sau un domeniu. La orice problema arunca o eroare cu mesaj in romana.
 export async function fetchGeoData(input = '') {
   const target = classifyQuery(input);
   if (!target) throw new Error('Format invalid. Introdu o adresa IP sau un domeniu corect.');
