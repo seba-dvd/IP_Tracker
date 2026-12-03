@@ -1,3 +1,4 @@
+// M v2.0.0: punctul de intrare generat de create-expo-app; inregistreaza App ca ecranul aplicatiei
 import { registerRootComponent } from 'expo';
 
 import App from './App';

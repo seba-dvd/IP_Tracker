@@ -9,11 +9,13 @@ import Skeleton from './Skeleton';
 
 export default function DetailsPanel({ result, loading }) {
   const { colors } = useTheme();
+  // R v2.2.0: ora locala, actualizata in fiecare secunda (useClock)
   const clock = useClock(result?.timezone);
   const empty = loading || !result;
 
   return (
     <View>
+      {/* R v2.2.0: titlul si lista de detalii, fiecare cu iconita ei colorata */}
       <Text style={[type.title, styles.title, { color: colors.text }]}>Detalii</Text>
       <View style={styles.fields}>
         {detailFields(result ?? {}, clock).map((field) => {
@@ -41,6 +43,7 @@ export default function DetailsPanel({ result, loading }) {
   );
 }
 
+// R v2.2.0: spatiile din specificatie: 16px intre campuri, 4px intre eticheta si valoare
 const styles = StyleSheet.create({
   title: { marginBottom: 16 },
   fields: { gap: 16 }, // 16px intre campuri

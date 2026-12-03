@@ -2,6 +2,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+// M v2.0.0: pluginul React si accesul la codul comun din ../shared
 export default defineConfig({
   plugins: [react()],
   resolve: {

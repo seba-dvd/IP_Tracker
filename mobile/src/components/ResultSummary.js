@@ -14,6 +14,7 @@ export default function ResultSummary({ result, loading }) {
   return (
     <View style={styles.row}>
       <View style={styles.lines}>
+        {/* R v2.2.0: eticheta, adresa IP si locatia; blocuri translucide cat timp se incarca */}
         <Text style={[styles.label, { color: colors.onPrimaryMuted }]}>Rezultat</Text>
         {empty ? (
           <Skeleton width={160} height={30} onPrimary />
@@ -26,6 +27,7 @@ export default function ResultSummary({ result, loading }) {
           <Text style={[type.value, { color: colors.onPrimaryMuted }]}>{formatLocation(result)}</Text>
         )}
       </View>
+      {/* R v2.2.0: iconita cu globul, in dreapta sus */}
       <View style={styles.icon}>
         <Ionicons name="globe-outline" size={20} color={colors.onPrimary} />
       </View>
@@ -33,6 +35,7 @@ export default function ResultSummary({ result, loading }) {
   );
 }
 
+// R v2.2.0: textele cardului si iconita pe fundal alb translucid
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 },
   lines: { flex: 1, gap: 4 },

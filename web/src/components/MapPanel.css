@@ -1,8 +1,9 @@
 /* MapPanel.css - harta umple cardul; eticheta si spinner-ul stau deasupra ei (R v2.2.0) */
+/* R v2.2.0: harta umple cardul */
 .map { position: relative; height: 100%; min-height: 280px; } /* 280px = inaltimea pe telefon */
 .map-leaflet { position: absolute; inset: 0; z-index: 0; font-family: inherit; background: var(--skeleton); }
 
-/* eticheta: o pastila peste harta, in stanga sus */
+/* R v2.2.0: eticheta: o pastila peste harta, in stanga sus */
 .map-caption {
   position: absolute;
   top: 12px;
@@ -20,11 +21,11 @@
 }
 .map-caption svg { font-size: 14px; color: var(--accent); }
 
-/* markerul: punct coral cu margine alba si un halou transparent in jur */
+/* R v2.2.0: markerul: punct coral cu margine alba si un halou transparent in jur */
 .map-marker { fill: var(--accent); fill-opacity: 1; stroke: #ffffff; stroke-width: 3; }
 .map-halo { fill: var(--accent); fill-opacity: 0.22; stroke: none; }
 
-/* spinner peste harta cat timp se incarca */
+/* R v2.2.0: spinner peste harta cat timp se incarca */
 .map-spinner {
   position: absolute;
   top: 50%;
@@ -40,12 +41,12 @@
 }
 @keyframes map-spin { to { transform: rotate(360deg); } }
 
-/* tema intunecata: tile-urile hartii sunt inversate (filtrul vine din v1.4.0) */
+/* R v2.2.0: tema intunecata: tile-urile hartii sunt inversate (filtrul vine din D v1.4.0) */
 [data-theme='dark'] .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.8);
 }
 
-/* controalele Leaflet in stilul aplicatiei: colturi rotunjite, umbra fina, culorile temei */
+/* R v2.2.0: controalele Leaflet in stilul aplicatiei: colturi rotunjite, umbra fina, culorile temei */
 .map .leaflet-bar { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
 .map .leaflet-bar a { background: var(--panel); color: var(--text); border-bottom-color: var(--border); }
 .map .leaflet-bar a:hover { background: var(--primary-soft); }

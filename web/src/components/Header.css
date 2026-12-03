@@ -1,6 +1,7 @@
 /* Header.css - antetul, bara de cautare si butonul de tema (M v2.1.0)
    Desktop, pe un singur rand de 44px: logo 160px | 24px | cautare | 16px | tema 44px. */
 
+/* M v2.1.0: randul antetului, inalt de 44px */
 .topbar {
   display: flex;
   align-items: center;
@@ -8,6 +9,7 @@
   min-height: 44px;
 }
 
+/* M v2.1.0: logo-ul: 160px, patratul teal cu globul si numele aplicatiei */
 .brand {
   flex: none;
   width: 160px;
@@ -28,7 +30,7 @@
 }
 .brand-name { font-size: 18px; font-weight: 600; white-space: nowrap; }
 
-/* campul de cautare: card alb de 44px, iconita in stanga, butonul coral in dreapta, la 4px de margine */
+/* M v2.1.0: campul de cautare: card alb de 44px, iconita in stanga, butonul coral in dreapta, la 4px de margine */
 .search {
   flex: 1;
   min-width: 0;
@@ -68,7 +70,7 @@
 }
 .search button:hover { filter: brightness(1.05); }
 
-/* butonul de tema: 44 x 44 */
+/* M v2.1.0: butonul de tema: 44 x 44 */
 .theme-toggle {
   flex: none;
   width: 44px;
@@ -85,7 +87,7 @@
 }
 .theme-toggle:hover { background: var(--primary-soft); }
 
-/* telefon: logo si tema pe primul rand, cautarea pe tot randul al doilea, inalta de 48px */
+/* M v2.1.0: telefon: logo si tema pe primul rand, cautarea pe tot randul al doilea, inalta de 48px */
 @media (max-width: 640px) {
   .topbar { flex-wrap: wrap; }
   .brand { margin-right: auto; }

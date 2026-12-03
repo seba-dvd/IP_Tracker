@@ -5,13 +5,15 @@ import { useEffect, useState } from 'react';
 const KEY = 'geo-theme';
 
 export function useTheme() {
+  // M v2.1.0: tema de pornire, citita o singura data din atributul pus de index.html
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
 
-  // la fiecare schimbare actualizam atributul de pe <html>; variabilele CSS fac restul
+  // M v2.1.0: la fiecare schimbare actualizam atributul de pe <html>; variabilele CSS fac restul
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  // M v2.1.0: comuta tema si tine minte alegerea in localStorage
   function toggleTheme() {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);

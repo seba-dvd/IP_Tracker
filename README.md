@@ -93,6 +93,31 @@ IP_Tracker/
 
 In cod, comentariile de forma `R v2.2.0: ...` arata membrul care a scris blocul si versiunea in care a aparut. Explicatia completa se afla in jurnalul acelui membru, la versiunea respectiva. Ghidurile etapei 2 sunt in [docs/ghiduri](docs/ghiduri/README.md).
 
+## Cine ce a facut in etapa 2
+
+Fiecare membru si-a facut partea atat pe web, cat si pe mobil. Pe scurt, ce a facut fiecare si unde se gaseste in cod:
+
+**M - Mituleci Tudor** (v2.0.0, v2.1.0)
+
+- scheletul: proiectele `web/` (Vite) si `mobile/` (Expo), configurarile (`vite.config.js`, `metro.config.js`, `app.json`), `index.html`, `main.jsx` si structura din `App.jsx` si `App.js`
+- designul comun: culorile, colturile si umbrele din `web/src/index.css` si `mobile/src/theme.js`
+- `shared/api.js` (validarea cautarii si cererea catre ip-api.com, cu cache) si `shared/useGeoSearch.js` (starea cautarii), cu testele din `web/tests/api.test.js`
+- antetul, bara de cautare si tema: `Header`, `SearchBar` si `ThemeToggle` pe web si pe mobil, `web/src/hooks/useTheme.js` si `mobile/src/ThemeContext.js`
+- ghidurile etapei 2 (`docs/ghiduri/`)
+
+**R - Luncasu Razvan** (v2.2.0)
+
+- `shared/format.js` (textele afisate si lista de detalii) si `shared/useClock.js` (data si ora locala, actualizate in fiecare secunda), cu testele din `web/tests/format.test.js`
+- cardul cu rezultatul (`ResultSummary`), detaliile cu iconite colorate (`DetailsPanel`) si harta (`MapPanel`), pe web si pe mobil
+- blocurile afisate cat timp se incarca datele, pe mobil (`Skeleton.js`)
+
+**D - Pilat David** (v2.3.0)
+
+- `shared/history.js` (cautarile recente: fara dubluri, cel mult 5), cu testele din `web/tests/history.test.js`
+- istoricul salvat (`useHistory`: localStorage pe web, AsyncStorage pe mobil) si cautarile recente ca pastile (`RecentSearches`)
+- cardurile si asezarea in pagina: `web/src/App.css` pe web; `Panel.js`, zona sigura si bara de stare din `App.js` pe mobil
+- documentatia (README-ul etapei 2, planul, arhitectura, project charter-ul, propunerea pentru etapa 3) si actualizarea pachetelor Expo
+
 ## Versiuni
 
 | Versiune | Membru | Ce aduce |
