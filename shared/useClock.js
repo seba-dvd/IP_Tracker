@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { formatLocalTime } from './format';
 
+// R v2.2.0: tine momentul curent si il actualizeaza in fiecare secunda; intoarce textul cu data si ora
 export function useClock(timeZone) {
   const [now, setNow] = useState(() => new Date());
 

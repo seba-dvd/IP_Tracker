@@ -4,7 +4,7 @@ import { addQuery, parseHistory } from '../../../shared/history';
 
 const KEY = 'geo-history';
 
-// lista salvata; daca stocarea este blocata, pornim cu o lista goala
+// D v2.3.0: lista salvata; daca stocarea este blocata, pornim cu o lista goala
 function loadSaved() {
   try {
     return parseHistory(localStorage.getItem(KEY));
@@ -13,10 +13,11 @@ function loadSaved() {
   }
 }
 
+// D v2.3.0: hook-ul cu lista de cautari recente: { items, add, clear }
 export function useHistory() {
   const [items, setItems] = useState(loadSaved); // loadSaved ruleaza o singura data, la pornire
 
-  // dupa fiecare schimbare, lista se salveaza
+  // D v2.3.0: dupa fiecare schimbare, lista se salveaza
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(items));
@@ -25,6 +26,7 @@ export function useHistory() {
     }
   }, [items]);
 
+  // D v2.3.0: add pune cautarea prima (addQuery din shared/history.js), clear goleste lista
   const add = (query) => setItems((prev) => addQuery(prev, query));
   const clear = () => setItems([]);
 

@@ -1,4 +1,5 @@
 /* RecentSearches.css - titlul cu "Sterge tot" si cautarile ca pastile (D v2.3.0) */
+/* D v2.3.0: titlul cardului si butonul din dreapta */
 .recent-head {
   display: flex;
   align-items: center;
@@ -7,7 +8,7 @@
   margin-bottom: 10px;
 }
 
-/* "Sterge tot" arata ca un link: text teal, fara fundal */
+/* D v2.3.0: "Sterge tot" arata ca un link: text teal, fara fundal */
 .link-btn {
   padding: 4px 8px;
   border: 0;
@@ -20,6 +21,7 @@
 }
 .link-btn:hover { background: var(--primary-soft); }
 
+/* D v2.3.0: cautarile ca pastile, pe mai multe randuri */
 .recent-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .recent-list li { min-width: 0; max-width: 100%; }
 .recent-chip {

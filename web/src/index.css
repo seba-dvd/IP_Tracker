@@ -1,7 +1,9 @@
 /* index.css - variabilele de design si clasele comune (M v2.0.0)
    Paleta teal si coral: culori pline, colturi rotunjite si umbre fine, fara gradient.
-   Tema intunecata are aceleasi variabile, cu alte valori. */
+   Tema intunecata are aceleasi variabile, cu alte valori.
+   Marcajele "M v2.0.0", "R v2.2.0", "D v2.3.0" arata membrul si versiunea; detalii in docs/jurnal-<membru>.md */
 
+/* M v2.0.0: variabilele de design - tema luminoasa (implicita) */
 :root {
   --bg: #f8f4ec;                     /* fundalul paginii: crem, plin */
   --panel: #ffffff;                  /* fundalul cardurilor */
@@ -26,7 +28,7 @@
   color-scheme: light;
 }
 
-/* atributul data-theme este pus pe <html> din index.html si din useTheme;
+/* M v2.0.0: tema intunecata. Atributul data-theme este pus pe <html> din index.html si din useTheme;
    teal-ul si coralul de umplere raman aceleasi, se schimba fundalurile si textele */
 [data-theme='dark'] {
   --bg: #111418;
@@ -44,7 +46,7 @@
   color-scheme: dark;
 }
 
-/* tonurile iconitelor din detalii: iconita (--tone) pe un fundal deschis al aceluiasi ton (--tone-bg) */
+/* M v2.0.0: tonurile iconitelor din detalii: iconita (--tone) pe un fundal deschis al aceluiasi ton (--tone-bg) */
 .tone-teal  { --tone: #0f766e; --tone-bg: #ddf1ee; }
 .tone-coral { --tone: #c8462b; --tone-bg: #fde6e0; }
 .tone-amber { --tone: #a16207; --tone-bg: #fcf0d2; }
@@ -56,6 +58,7 @@
 [data-theme='dark'] .tone-blue  { --tone: #8dbbef; --tone-bg: #1b2a3d; }
 [data-theme='dark'] .tone-plum  { --tone: #d2a8ee; --tone-bg: #2e2238; }
 
+/* M v2.0.0: stilurile de baza: box-sizing, fundalul si fontul paginii, focusul vizibil */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
@@ -70,13 +73,13 @@ ul { padding: 0; list-style: none; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
 
-/* text ascuns vizual, dar citit de cititoarele de ecran */
+/* M v2.0.0: text ascuns vizual, dar citit de cititoarele de ecran */
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
 
-/* clase folosite de mai multe componente */
+/* M v2.0.0: clase comune, folosite si in componentele lui R si D */
 .section-title { font-size: 16px; font-weight: 600; }
 .label { font-size: 12px; color: var(--muted); }
 .value { font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }

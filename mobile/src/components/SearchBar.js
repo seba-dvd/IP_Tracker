@@ -7,6 +7,7 @@ import { useTheme } from '../ThemeContext';
 export default function SearchBar({ value, onChange, onSubmit }) {
   const { colors } = useTheme();
 
+  // M v2.1.0: campul de 48px: card alb cu bordura fina si umbra
   return (
     <View
       style={[
@@ -14,6 +15,7 @@ export default function SearchBar({ value, onChange, onSubmit }) {
         { backgroundColor: colors.panel, borderColor: colors.border, boxShadow: colors.shadow },
       ]}
     >
+      {/* M v2.1.0: lupa si campul de text; tasta "search" de pe tastatura trimite cautarea */}
       <Ionicons name="search-outline" size={18} color={colors.muted} />
       <TextInput
         value={value}
@@ -28,6 +30,7 @@ export default function SearchBar({ value, onChange, onSubmit }) {
         accessibilityLabel="Adresa IP sau domeniu"
         style={[styles.input, { color: colors.text }]}
       />
+      {/* M v2.1.0: butonul coral "Cauta", la 4px de margine */}
       <Pressable
         onPress={onSubmit}
         accessibilityRole="button"
@@ -39,6 +42,7 @@ export default function SearchBar({ value, onChange, onSubmit }) {
   );
 }
 
+// M v2.1.0: dimensiunile din specificatie: campul de 48px, butonul de 88 x 40
 const styles = StyleSheet.create({
   field: {
     height: 48,

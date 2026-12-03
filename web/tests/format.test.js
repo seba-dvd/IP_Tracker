@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { detailFields, formatLocalTime, formatLocation } from '../../shared/format';
 
+// R v2.2.0: locatia afisata, fara campurile lipsa
 describe('formatLocation', () => {
   it('uneste orasul, regiunea si tara', () => {
     const place = { city: 'Ashburn', region: 'Virginia', country: 'United States' };
@@ -14,6 +15,7 @@ describe('formatLocation', () => {
   });
 });
 
+// R v2.2.0: data si ora locala din fusul orar
 describe('formatLocalTime', () => {
   it('afiseaza ora din fusul orar dat', () => {
     const noon = new Date('2026-01-15T12:00:00Z');
@@ -27,6 +29,7 @@ describe('formatLocalTime', () => {
   });
 });
 
+// R v2.2.0: lista de detalii: textele de rezerva, iconitele si tonurile
 describe('detailFields', () => {
   it('pune textele de rezerva pentru campurile lipsa', () => {
     const values = detailFields({ ip: '1.1.1.1', city: 'Sydney' }, '').map((field) => field.value);

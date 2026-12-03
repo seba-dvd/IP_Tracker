@@ -2,12 +2,14 @@
    Desktop (de exemplu 1280 x 625): continut de 1200px, margini de 40px, harta 840px | 24px | carduri 336px.
    Cardurile au colturi de 16px si o umbra fina. Pana la 900px: o coloana. Pana la 640px: telefon. */
 
+/* D v2.3.0: latimea paginii si marginile */
 .app {
   width: min(1440px, 100% - 80px); /* cel mult 1440px si cel putin 40px liberi pe fiecare parte */
   margin: 0 auto;
   padding: 24px 0;
 }
 
+/* D v2.3.0: caseta cu mesajul de eroare */
 .error {
   margin-top: 24px;
   padding: 12px 16px;
@@ -17,7 +19,7 @@
   font-weight: 500;
 }
 
-/* zona principala: harta in stanga, coloana de carduri in dreapta */
+/* D v2.3.0: zona principala: harta in stanga, coloana de carduri in dreapta */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 336px;
@@ -27,7 +29,7 @@
   min-height: 460px;
 }
 
-/* cardurile: alb, colturi de 16px, bordura fina si umbra moale */
+/* D v2.3.0: cardurile: alb, colturi de 16px, bordura fina si umbra moale */
 .map-panel,
 .section {
   background: var(--panel);
@@ -37,7 +39,7 @@
 }
 .map-panel { overflow: hidden; } /* colturile rotunjite taie si harta */
 
-/* coloana din dreapta: carduri separate; daca nu incap, coloana are scroll propriu */
+/* D v2.3.0: coloana din dreapta: carduri separate; daca nu incap, coloana are scroll propriu */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -48,10 +50,10 @@
 }
 .section { flex: none; padding: 20px; }
 
-/* cardul cu rezultatul este plin, in culoarea principala */
+/* D v2.3.0: cardul cu rezultatul este plin, in culoarea principala */
 .summary { background: var(--primary); border-color: transparent; color: var(--on-primary); }
 
-/* tableta: o singura coloana, in ordinea rezumat, harta, detalii, cautari recente */
+/* D v2.3.0: tableta: o singura coloana, in ordinea rezumat, harta, detalii, cautari recente */
 @media (max-width: 900px) {
   .layout {
     display: flex;
@@ -66,7 +68,7 @@
   .recent { order: 4; }
 }
 
-/* telefon (390px): margini, spatii si padding de 16px */
+/* D v2.3.0: telefon (390px): margini, spatii si padding de 16px */
 @media (max-width: 640px) {
   .app { width: auto; padding: 16px; }
   .error,

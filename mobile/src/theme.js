@@ -1,6 +1,7 @@
 /* theme.js - culorile si dimensiunile din noul design teal si coral (M v2.0.0)
    Sunt aceleasi valori ca variabilele din web/src/index.css. */
 
+// M v2.0.0: culorile temei luminoase si intunecate (aceleasi valori ca variabilele CSS de pe web)
 export const colors = {
   light: {
     bg: '#F8F4EC',                       // fundalul ecranului: crem, plin
@@ -57,20 +58,20 @@ export const colors = {
   },
 };
 
-// spatiile din specificatia pentru telefon
+// M v2.0.0: spatiile din specificatia pentru telefon
 export const space = {
   page: 16,  // marginile ecranului
   gap: 16,   // spatiul dintre carduri
   panel: 16, // padding-ul cardurilor
 };
 
-// colturile rotunjite
+// M v2.0.0: colturile rotunjite
 export const radius = {
   panel: 16,   // carduri
   control: 12, // campuri si butoane
 };
 
-// stilurile de text comune
+// M v2.0.0: stilurile de text comune
 export const type = {
   title: { fontSize: 16, fontWeight: '600' },
   label: { fontSize: 12 },

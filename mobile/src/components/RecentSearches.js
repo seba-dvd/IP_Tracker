@@ -9,6 +9,7 @@ export default function RecentSearches({ items, onSelect, onClear }) {
 
   return (
     <View>
+      {/* D v2.3.0: titlul si butonul "Sterge tot", afisat doar cand exista cautari */}
       <View style={styles.head}>
         <Text style={[type.title, { color: colors.text }]}>Cautari recente</Text>
         {items.length > 0 && (
@@ -18,6 +19,7 @@ export default function RecentSearches({ items, onSelect, onClear }) {
         )}
       </View>
 
+      {/* D v2.3.0: mesajul pentru lista goala sau pastilele; o apasare reface cautarea */}
       {items.length === 0 ? (
         <Text style={[type.label, { color: colors.muted }]}>Nu ai facut inca nicio cautare.</Text>
       ) : (
@@ -43,6 +45,7 @@ export default function RecentSearches({ items, onSelect, onClear }) {
   );
 }
 
+// D v2.3.0: randul de sus si pastilele de 40px, pe mai multe randuri
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
   link: { fontSize: 13, fontWeight: '600' },
