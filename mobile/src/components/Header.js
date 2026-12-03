@@ -9,17 +9,20 @@ export default function Header() {
 
   return (
     <View style={styles.row}>
+      {/* M v2.1.0: logo-ul (patratul teal cu globul) si numele aplicatiei */}
       <View style={styles.brand}>
         <View style={[styles.logo, { backgroundColor: colors.primary }]}>
           <Ionicons name="globe-outline" size={20} color={colors.onPrimary} />
         </View>
         <Text style={[styles.name, { color: colors.text }]}>IP Tracker</Text>
       </View>
+      {/* M v2.1.0: butonul de tema, in dreapta */}
       <ThemeToggle />
     </View>
   );
 }
 
+// M v2.1.0: randul antetului, logo-ul de 34px si numele de 18px
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },

@@ -5,8 +5,10 @@ import { radius } from '../theme';
 import { useTheme } from '../ThemeContext';
 
 export default function ThemeToggle() {
+  // M v2.1.0: tema curenta si functia care o schimba (ThemeContext.js)
   const { colors, isDark, toggleTheme } = useTheme();
 
+  // M v2.1.0: accessibilityRole="switch" si accessibilityState sunt echivalentul lui aria-pressed de pe web
   return (
     <Pressable
       onPress={toggleTheme}
@@ -23,6 +25,7 @@ export default function ThemeToggle() {
   );
 }
 
+// M v2.1.0: butonul patrat de 44 x 44, cu colturi de 12px
 const styles = StyleSheet.create({
   button: {
     width: 44,

@@ -1,4 +1,5 @@
 /* ResultSummary.css - cardul cu rezultatul; fundalul teal il pune D pe .summary, in App.css (R v2.2.0) */
+/* R v2.2.0: textele cardului (eticheta, IP-ul de 24px, locatia) si iconita din dreapta */
 .summary-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .summary-label { font-size: 13px; font-weight: 500; color: var(--on-primary-muted); }
 .summary-ip { margin-top: 6px; font-size: 24px; font-weight: 600; color: var(--on-primary); }
@@ -15,5 +16,5 @@
   font-size: 20px;
 }
 
-/* blocurile de incarcare trebuie sa se vada pe teal */
+/* R v2.2.0: blocurile de incarcare trebuie sa se vada pe teal */
 .summary-card .skeleton { background: rgba(255, 255, 255, 0.2); }

@@ -5,6 +5,7 @@ import './RecentSearches.css';
 export default function RecentSearches({ items, onSelect, onClear }) {
   return (
     <>
+      {/* D v2.3.0: titlul si butonul "Sterge tot", afisat doar cand exista cautari */}
       <div className="recent-head">
         <h2 className="section-title">Cautari recente</h2>
         {items.length > 0 && (
@@ -12,6 +13,7 @@ export default function RecentSearches({ items, onSelect, onClear }) {
         )}
       </div>
 
+      {/* D v2.3.0: mesajul pentru lista goala sau pastilele; un click reface cautarea */}
       {items.length === 0 ? (
         <p className="label">Nu ai facut inca nicio cautare.</p>
       ) : (

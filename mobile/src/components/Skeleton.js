@@ -3,6 +3,7 @@
 import { View } from 'react-native';
 import { useTheme } from '../ThemeContext';
 
+// R v2.2.0: latimea si inaltimea se pot alege; implicit 180 x 20
 export default function Skeleton({ width = 180, height = 20, onPrimary = false }) {
   const { colors } = useTheme();
   const backgroundColor = onPrimary ? 'rgba(255, 255, 255, 0.2)' : colors.skeleton;

@@ -7,10 +7,11 @@ import MapView, { Marker } from 'react-native-maps';
 import { type } from '../theme';
 import { useTheme } from '../ThemeContext';
 
+// R v2.2.0: vederea de pornire (toata lumea) si cat se apropie harta la un rezultat
 const WORLD = { latitude: 20, longitude: 0, latitudeDelta: 100, longitudeDelta: 100 };
 const CITY_ZOOM = { latitudeDelta: 0.2, longitudeDelta: 0.2 }; // cat de mult se apropie harta
 
-// stil intunecat pentru Google Maps (Android); pe iOS tema se alege cu userInterfaceStyle
+// R v2.2.0: stil intunecat pentru Google Maps (Android); pe iOS tema se alege cu userInterfaceStyle
 const DARK_MAP = [
   { elementType: 'geometry', stylers: [{ color: '#1d2329' }] },
   { elementType: 'labels.text.fill', stylers: [{ color: '#9aa5b4' }] },
@@ -26,7 +27,7 @@ export default function MapPanel({ result, loading }) {
   const lat = result?.latitude;
   const lon = result?.longitude;
 
-  // la fiecare rezultat nou, harta se muta animat la locatie
+  // R v2.2.0: la fiecare rezultat nou, harta se muta animat la locatie
   useEffect(() => {
     if (ready && lat != null && lon != null) {
       mapRef.current?.animateToRegion({ latitude: lat, longitude: lon, ...CITY_ZOOM }, 1200);
@@ -35,6 +36,7 @@ export default function MapPanel({ result, loading }) {
 
   return (
     <View style={styles.map}>
+      {/* R v2.2.0: harta, cu tema intunecata pe Android si pe iOS */}
       <MapView
         ref={mapRef}
         style={StyleSheet.absoluteFill}
@@ -43,6 +45,7 @@ export default function MapPanel({ result, loading }) {
         userInterfaceStyle={isDark ? 'dark' : 'light'}
         customMapStyle={isDark ? DARK_MAP : []}
       >
+        {/* R v2.2.0: markerul coral cu halou */}
         {result && (
           <Marker coordinate={{ latitude: lat, longitude: lon }} anchor={{ x: 0.5, y: 0.5 }}>
             <View style={[styles.halo, { backgroundColor: colors.accentSoft }]}>
@@ -51,6 +54,7 @@ export default function MapPanel({ result, loading }) {
           </Marker>
         )}
       </MapView>
+      {/* R v2.2.0: eticheta de peste harta si indicatorul de incarcare */}
       <View style={[styles.caption, { backgroundColor: colors.panel, boxShadow: colors.shadow }]}>
         <Ionicons name="location" size={14} color={colors.accent} />
         <Text style={[type.label, { color: colors.muted }]}>Locatie aproximativa a IP-ului</Text>
@@ -60,6 +64,7 @@ export default function MapPanel({ result, loading }) {
   );
 }
 
+// R v2.2.0: harta de 280px, eticheta in stanga sus si markerul (punct coral cu margine alba)
 const styles = StyleSheet.create({
   map: { height: 280 },
   caption: {

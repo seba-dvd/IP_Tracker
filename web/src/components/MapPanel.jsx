@@ -7,7 +7,7 @@ import './MapPanel.css';
 
 const WORLD = [20, 0]; // vederea de pornire: toata lumea
 
-// muta harta animat la coordonatele noi (useMap da acces la harta din MapContainer)
+// R v2.2.0: muta harta animat la coordonatele noi (useMap da acces la harta din MapContainer)
 function FlyTo({ lat, lon }) {
   const map = useMap();
   useEffect(() => {
@@ -19,6 +19,7 @@ function FlyTo({ lat, lon }) {
 export default function MapPanel({ result, loading }) {
   return (
     <div className="map">
+      {/* R v2.2.0: harta OpenStreetMap, cu butoanele de zoom in dreapta sus */}
       <MapContainer center={WORLD} zoom={2} zoomControl={false} className="map-leaflet">
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -26,6 +27,7 @@ export default function MapPanel({ result, loading }) {
           maxZoom={19}
         />
         <ZoomControl position="topright" />
+        {/* R v2.2.0: markerul coral cu halou si zborul catre locatie */}
         {result && (
           <>
             <CircleMarker
@@ -42,6 +44,7 @@ export default function MapPanel({ result, loading }) {
           </>
         )}
       </MapContainer>
+      {/* R v2.2.0: eticheta de peste harta si spinner-ul de incarcare */}
       <p className="map-caption">
         <IoLocationSharp aria-hidden="true" />
         Locatie aproximativa a IP-ului
