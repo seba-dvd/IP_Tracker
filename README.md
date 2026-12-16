@@ -23,7 +23,7 @@ Aplicatie care arata informatii despre o adresa IP sau un domeniu: locatia aprox
 | Harta | Leaflet | react-leaflet (Leaflet) | react-native-maps |
 | Iconite | SVG scrise de mana | react-icons (Ionicons) | @expo/vector-icons (Ionicons) |
 | Salvare locala | localStorage | localStorage | AsyncStorage |
-| Teste | - | Vitest | - |
+| Teste | - | Vitest, pentru codul comun din `shared/` | aceleasi teste Vitest pentru `shared/` |
 
 Datele vin de la [ip-api.com](https://ip-api.com/). Codul comun pentru web si mobil (validarea, cererea catre API, formatarea, istoricul si doua hook-uri React) este in `shared/` si este testat cu Vitest din `web/`.
 
@@ -93,9 +93,17 @@ IP_Tracker/
 
 In cod, comentariile de forma `R v2.2.0: ...` arata membrul care a scris blocul si versiunea in care a aparut. Explicatia completa se afla in jurnalul acelui membru, la versiunea respectiva. Ghidurile etapelor 2 si 3 sunt in [docs/ghiduri](docs/ghiduri/README.md).
 
-## Cine ce a facut in etapele 2 si 3
+## Etapele si cine ce a facut
 
-Etapa 2 este aplicatia web in React (`web/`), iar etapa 3 aplicatia mobila in React Native (`mobile/`). Cele doua aplicatii au fost facute in paralel, in versiunile v2.0.0 - v2.3.0, si folosesc acelasi cod comun din `shared/`.
+Proiectul a avut trei etape. Fiecare membru a lucrat pe branch-ul lui (`M`, `R` sau `D`), iar partea lui a ajuns pe `main` printr-un pull request (lista este la [Versiuni](#versiuni)). Etapa 2 (aplicatia web in React) si etapa 3 (aplicatia mobila in React Native) au fost facute in paralel, in versiunile v2.0.0 - v2.3.0, si folosesc acelasi cod comun din `shared/`.
+
+### Etapa 1 - HTML, CSS si JavaScript (`vanilla/`)
+
+| Membru | Ce a facut | Fisiere |
+|---|---|---|
+| M (Mituleci Tudor) | pagina de inceput (antetul cu bara de cautare, alerta de eroare, tema luminoasa si intunecata, stilurile de baza), primul API (ipwho.is), apoi ip-api.com cu domenii, cache si validare stricta, scheletul pentru R si D | `theme.js`, `api.js`, prima versiune a `main.js`; in `index.html` antetul, alerta si grid-ul; in `styles.css` variabilele de design, antetul si alerta |
+| R (Luncasu Razvan) | grid-ul, cardul de detalii cu ora locala, animatiile de incarcare (skeleton si spinner), harta Leaflet cu marker si zoom animat | `details.js`, `map.js`; in `index.html` cardul de detalii, harta si scriptul Leaflet; in `styles.css` grid-ul, cardul, harta si incarcarea |
+| D (Pilat David) | istoricul cautarilor, design-ul responsive, dimensiunea si tema hartii, `main.js` final care leaga modulele, documentatia | `history.js`, `main.js` (versiunea finala); in `index.html` istoricul; in `styles.css` harta, istoricul si partea responsive; README-ul si jurnalele |
 
 ### Etapa 2 - React (`web/`)
 
@@ -109,24 +117,39 @@ Etapa 2 este aplicatia web in React (`web/`), iar etapa 3 aplicatia mobila in Re
 
 | Membru | Ce a facut | Fisiere |
 |---|---|---|
-| M (Mituleci Tudor) | scheletul Expo (cu accesul la codul din `shared/`), designul, antetul, bara de cautare si tema salvata in AsyncStorage | `app.json`, `metro.config.js`, `App.js`, `theme.js`, `ThemeContext.js`, `Header.js`, `SearchBar.js`, `ThemeToggle.js` |
+| M (Mituleci Tudor) | scheletul Expo (cu accesul la codul din `shared/`), designul, antetul, bara de cautare si tema salvata in AsyncStorage | `app.json`, `package.json`, `metro.config.js`, `index.js`, `App.js`, `theme.js`, `ThemeContext.js`, `Header.js`, `SearchBar.js`, `ThemeToggle.js` |
 | R (Luncasu Razvan) | cardul cu rezultatul, detaliile cu ora locala, harta (react-native-maps) si blocurile de incarcare | `ResultSummary.js`, `DetailsPanel.js`, `MapPanel.js`, `Skeleton.js` |
-| D (Pilat David) | istoricul salvat in AsyncStorage, cautarile recente ca pastile, cardurile, zona sigura si bara de stare, actualizarea pachetelor Expo | `useHistory.js`, `RecentSearches.js`, `Panel.js`, `App.js` |
+| D (Pilat David) | istoricul salvat in AsyncStorage, cautarile recente ca pastile, cardurile, zona sigura si bara de stare, actualizarea pachetelor Expo | `useHistory.js`, `RecentSearches.js`, `Panel.js`, `App.js`; versiunile Expo din `package.json` |
 
-Documentatia: ghidurile din `docs/ghiduri/` sunt scrise de M; README-ul, planul, arhitectura, project charter-ul si propunerea de functionalitati noi, de D.
+Aplicatia mobila foloseste aceeasi logica din `shared/` ca aplicatia web: validarea si cererea catre ip-api.com (M), textele afisate si ceasul (R), istoricul (D).
+
+Documentatia: ghidurile din `docs/ghiduri/` sunt scrise de M; README-ul, planul, arhitectura, project charter-ul si propunerea de functionalitati noi, de D. Comentariile cu membrul si versiunea din codul etapelor 2 si 3 si sectiunile pe etape din README au fost adaugate de M ([#15](https://github.com/seba-dvd/IP_Tracker/pull/15), [#16](https://github.com/seba-dvd/IP_Tracker/pull/16)).
+
+## Limitari cunoscute
+
+- Planul gratuit ip-api.com merge doar prin HTTP. Aplicatia mobila functioneaza in Expo Go; un build instalabil (APK sau iOS) ar bloca cererile, pentru ca `mobile/app.json` nu are o exceptie pentru HTTP.
+- Locatia este aproximativa: vine din adresa IP (de obicei orasul furnizorului de internet), nu din GPS.
+- Istoricul compara textul exact, asa ca `GitHub.com` si `github.com` apar ca doua cautari diferite.
+- Testele automate acopera codul comun din `shared/`; ecranele se verifica manual, in browser si in Expo Go (lista de verificari este in [planul proiectului](docs/plan-proiect.md#verificarea-finală)).
 
 ## Versiuni
 
 Etapele 2 (web) si 3 (mobil) au fost facute in paralel, deci versiunile v2.0.0 - v2.3.0 le contin pe amandoua.
 
-| Versiune | Membru | Ce aduce |
-|---|---|---|
-| v1.0.0 | M | pagina de inceput: antetul, bara de cautare, tema light / dark, design de baza |
-| v1.1.0 | M | primul API de geolocalizare (ipwho.is), butonul de tema functional |
-| v1.2.0 | M | scheletul pentru R si D, tema prin theme.js, domenii prin ip-api.com, cache si validare stricta |
-| v1.3.0 | R | grid-ul, cardul de detalii cu ora locala, animatiile de incarcare, harta cu marker si zoom animat |
-| v1.4.0 | D | stilurile hartii, istoricul cautarilor, design-ul responsive, main.js final, documentatia |
-| v2.0.0 | M | scheletul pentru React si React Native, codul comun din shared/, designul teal si coral |
-| v2.1.0 | M | API-ul comun, hook-ul de cautare, antetul, bara de cautare si tema (web si mobil) |
-| v2.2.0 | R | cardul cu rezultatul, detaliile cu ora locala si harta (web si mobil) |
-| v2.3.0 | D | istoricul, cardurile si asezarea in pagina (web si mobil), README-ul etapelor 2 si 3 |
+| Versiune | Membru | Pull request | Ce aduce |
+|---|---|---|---|
+| v1.0.0 | M | - | pagina de inceput: antetul, bara de cautare, tema light / dark, design de baza |
+| v1.1.0 | M | - | primul API de geolocalizare (ipwho.is), butonul de tema functional |
+| v1.2.0 | M | [#1](https://github.com/seba-dvd/IP_Tracker/pull/1), [#2](https://github.com/seba-dvd/IP_Tracker/pull/2) | scheletul pentru R si D, tema prin theme.js, domenii prin ip-api.com, cache si validare stricta |
+| v1.3.0 | R | [#3](https://github.com/seba-dvd/IP_Tracker/pull/3), [#4](https://github.com/seba-dvd/IP_Tracker/pull/4) | grid-ul, cardul de detalii cu ora locala, animatiile de incarcare, harta cu marker si zoom animat |
+| v1.4.0 | D | [#5](https://github.com/seba-dvd/IP_Tracker/pull/5) | stilurile hartii, istoricul cautarilor, design-ul responsive, main.js final, documentatia |
+| v2.0.0 | M | [#7](https://github.com/seba-dvd/IP_Tracker/pull/7) | scheletul pentru React si React Native, codul comun din shared/, designul teal si coral |
+| v2.1.0 | M | [#8](https://github.com/seba-dvd/IP_Tracker/pull/8) | API-ul comun, hook-ul de cautare, antetul, bara de cautare si tema (web si mobil) |
+| v2.2.0 | R | [#9](https://github.com/seba-dvd/IP_Tracker/pull/9) | cardul cu rezultatul, detaliile cu ora locala si harta (web si mobil) |
+| v2.3.0 | D | [#10](https://github.com/seba-dvd/IP_Tracker/pull/10) | istoricul, cardurile si asezarea in pagina (web si mobil), README-ul etapelor 2 si 3 |
+
+Fara versiune noua (documentatie sau intretinere): ghidurile etapelor 2 si 3 ([#6](https://github.com/seba-dvd/IP_Tracker/pull/6), M), actualizarile pachetelor Expo ([#11](https://github.com/seba-dvd/IP_Tracker/pull/11), [#12](https://github.com/seba-dvd/IP_Tracker/pull/12), D), comentariile din cod si README-ul pe etape ([#15](https://github.com/seba-dvd/IP_Tracker/pull/15), [#16](https://github.com/seba-dvd/IP_Tracker/pull/16), M).
+
+## Licenta
+
+MIT, pe numele intregii echipe; vezi [LICENSE](LICENSE).
