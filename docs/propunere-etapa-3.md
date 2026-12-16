@@ -4,8 +4,6 @@
 
 Propunem nouă funcționalități noi, pe web și pe mobil, împărțite pe zonele de cod de acum: M pe date, R pe afișare și hartă, D pe liste, așezare și documentație. Recomandarea e să începem cu primele trei, care au deja planul detaliat pe membri: cam 2–3 zile de lucru de persoană. Celelalte șase au un plan general, iar pe cele alese le detaliem după decizie. Fiecare alege Da, Poate sau Nu pentru fiecare idee, în [tabelul de la final](#decizia-echipei).
 
-Documentul are și o variantă online, unde se poate comenta și alege direct în tabel: [IP Tracker – Propunere etapa 3](https://claude.ai/artifact/QKCzPitwqkH78mF87eiuqX) (se deschide doar după ce David o partajează).
-
 ## Cele trei recomandate
 
 Toate trei folosesc servicii gratuite, fără chei de API. Le-am verificat pe 19 noiembrie 2026 cu cereri reale.
@@ -144,7 +142,7 @@ Cele trei funcționalități recomandate se arată live în cam două minute, î
 
 ## Decizia echipei
 
-Fiecare scrie în coloana lui Da, Poate sau Nu, pentru fiecare idee (aici, într-un commit pe branch-ul lui, sau direct în varianta online). Facem o idee dacă au ales-o toți trei, iar pentru cele alese scriem planul pe sarcini, ca la primele trei.
+Fiecare scrie în coloana lui Da, Poate sau Nu, pentru fiecare idee (aici, într-un commit pe branch-ul lui). Facem o idee dacă au ales-o toți trei, iar pentru cele alese scriem planul pe sarcini, ca la primele trei.
 
 | Idee | Mituleci Tudor (M) | Luncașu Răzvan (R) | Pilat David (D) | Observații |
 | --- | --- | --- | --- | --- |
